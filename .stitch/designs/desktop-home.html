@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>今天吃啥</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{primary:'#E85D3F','on-primary':'#FFFFFF','primary-container':'#FDE5DF','on-primary-container':'#6B1D0C',surface:'#FBF9F5','on-surface':'#2C2623','on-surface-variant':'#6E655F','surface-container-low':'#F5F1EA','surface-container-high':'#EAE3D8','secondary-container':'#EFE8DE','on-secondary-container':'#3D352E'}}}}</script></head><body class="bg-surface text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-8 px-5 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div><div class="px-3 mb-8 flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-on-primary shadow-[0_2px_10px_rgba(232,93,63,0.28)]"><span class="material-symbols-outlined text-[22px]">skillet</span></div><div><div class="text-lg font-bold tracking-tight text-on-surface leading-tight">今天吃啥</div><div class="text-xs text-on-surface-variant mt-0.5">每日烟火气菜单</div></div></div><nav class="flex flex-col gap-2" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-full"><a aria-current="page" class="flex items-center gap-3 px-4 py-3 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-full" data-path="今日推荐" href="#"><span class="material-symbols-outlined text-[20px]">restaurant_menu</span><span>今日推荐</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="冰箱清库存" href="#"><span class="material-symbols-outlined text-[20px]">kitchen</span><span>冰箱清库存</span></a><a class="flex items-center justify-between px-4 py-3 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="收藏与买菜清单" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">shopping_basket</span><span>收藏与买菜清单</span></span><span class="px-2 py-0.5 text-xs font-medium rounded-full bg-secondary-container text-on-secondary-container">5</span></a></nav></div><div class="flex flex-col gap-3 px-2"><div class="flex items-center justify-between px-3 py-2.5 rounded-2xl bg-surface/80"><div class="flex items-center gap-2 text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">light_mode</span><span>浅色 / 深色</span></div><button aria-label="切换浅色或深色模式" class="w-10 h-5 rounded-full bg-surface-container-high p-0.5 flex items-center transition-colors" type="button"><span class="w-4 h-4 rounded-full bg-surface shadow-sm"></span></button></div><div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-secondary-container/70 text-on-secondary-container text-xs"><span class="material-symbols-outlined text-[16px] text-primary">history</span><span>最近吃过已避开 3 道</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-8 flex items-center justify-between"><div class="flex items-center gap-3"><img alt="今天吃啥 Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe02nOBh2LZXPj43_92RQBx3ppMffXk27oQMx20xjysLJc-Ew6pwwTT4AOXR8BqjDriRue4HR_f8YO-kqqFOYaaHZNwuxuASfMxbfDPsM0zLrlyKHzSX6kkl2aPBgCZoADGqyamiCiV5JchaOV_MPwo0SG26xeOKApNbbTyQYBHrqBq8pVSbYJ-cEK3nj6iunHcWqP0aSIsOHz5ElOx44rYFi1RD-5x4l1Oabsa_BnZe__U7uJRZZmmU-ZBs3nsA8"/><span class="text-base font-bold tracking-tight text-on-surface">今天吃啥</span></div><div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-8"><div class="flex flex-col w-full pb-16">
+<!-- 1. Top Filter Header -->
+<section class="pt-8 pb-6 flex flex-col gap-6">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div class="flex flex-col gap-1.5">
+<span class="text-xs font-semibold tracking-widest uppercase text-primary">Dinner Inspiration · 今日烟火气</span>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">今天吃点热乎的 · 晚餐灵感</h1>
+</div>
+<div class="relative w-full lg:w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-full bg-surface-container-low text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-high transition-colors shadow-sm" id="recipe-search" placeholder="搜索菜名或食材…" type="text"/>
+</div>
+</div>
+<!-- Quick Filter Chips -->
+<div class="flex items-center gap-2.5 overflow-x-auto pb-1" id="filter-chips">
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-primary text-on-primary shadow-sm transition-all whitespace-nowrap cursor-pointer" data-filter="全部" type="button">全部</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all whitespace-nowrap cursor-pointer" data-filter="15 分钟快手" type="button">15 分钟快手</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all whitespace-nowrap cursor-pointer" data-filter="下饭硬菜" type="button">下饭硬菜</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all whitespace-nowrap cursor-pointer" data-filter="清淡减脂" type="button">清淡减脂</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all whitespace-nowrap cursor-pointer" data-filter="汤羹" type="button">汤羹</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all whitespace-nowrap cursor-pointer" data-filter="一人食" type="button">一人食</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all whitespace-nowrap cursor-pointer" data-filter="两菜一汤" type="button">两菜一汤</button>
+</div>
+</section>
+<!-- 2. Hero Randomizer Banner ("今日翻牌" Spotlight) -->
+<section class="mb-12">
+<div class="relative rounded-xl bg-surface-container-low shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary-container/40 pointer-events-none"></div>
+<!-- Left Column -->
+<div class="relative z-10 lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between gap-8">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              今日翻牌
+            </span>
+<span class="text-xs text-on-surface-variant">不知道吃什么？摇一摇灵感</span>
+</div>
+<div class="flex flex-col gap-2 mt-1">
+<h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-on-surface transition-opacity duration-200" id="hero-dish-title">番茄滑蛋牛肉饭</h2>
+<p class="text-sm text-on-surface-variant" id="hero-dish-subtitle">高蛋白 · 超下饭</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5 mt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface text-xs font-medium shadow-sm tabular-nums">
+<span class="material-symbols-outlined text-[15px] text-primary">schedule</span>
+<span id="hero-dish-time">15 分钟</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface text-xs font-medium shadow-sm tabular-nums">
+<span class="material-symbols-outlined text-[15px] text-primary">format_list_numbered</span>
+<span id="hero-dish-steps">4 步</span>
+</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<button class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-primary text-on-primary font-semibold text-sm shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer" id="randomize-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">shuffle</span>
+<span>帮我选一道</span>
+</button>
+<span class="text-xs text-on-surface-variant">已避开最近吃过的 3 道菜</span>
+</div>
+</div>
+<!-- Right Column -->
+<div class="relative lg:col-span-6 min-h-[280px] lg:min-h-[360px] overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Top-down editorial food photography of sizzling Chinese home-cooked tomato scrambled egg and tender beef over steamed white rice in a warm ceramic bowl, rich terracotta red tomatoes, silky golden eggs, garnished with chopped green scallions, resting on a warm cream linen tablecloth, soft natural morning kitchen sunlight, cozy appetizing atmosphere." id="hero-dish-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMNwQvik6ieBUppPmCFsQvnXk6mleSAgssDZVWyRkEFmNZ6S9XPTD_4DVB-6Mmn7zfOBaVJXl7Q4yxy2UMWECOumFD7ehFxgAlmalAWVetm7WpDRMTEx1nnOYH62NgN0hC8a2x1G3b9Gine5iPXD3Yo_ytt-yeMgqeMayqoC2JGImjGqB0SQYT-iz_DNL2SHMfETh8S8nZs6feYOvUKVibUboDBDymfI86b2CIZMVkTilX4zN71qkzO0JM-UgTFzc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 via-transparent to-transparent pointer-events-none"></div>
+<!-- Floating Quick Actions -->
+<div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm hover:bg-surface transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">menu_book</span>
+<span>查看做法</span>
+</button>
+<button class="add-to-list-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm hover:bg-surface transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">add_shopping_cart</span>
+<span>加入买菜清单</span>
+</button>
+</div>
+<button aria-label="收藏这道菜" class="fav-btn w-10 h-10 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Multi-Column Recipe Card Grid -->
+<section class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono text-primary font-semibold">02 /</span>
+<h2 class="text-lg font-bold tracking-tight text-on-surface">今日精选家常菜</h2>
+</div>
+<span class="text-xs text-on-surface-variant tabular-nums" id="recipe-count">共 6 道推荐</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="recipe-grid">
+<!-- Card 1: 外婆红烧肉 -->
+<article class="recipe-card bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group" data-category="下饭硬菜 两菜一汤" data-ingredients="五花肉 冰糖 生抽" data-title="外婆红烧肉">
+<div>
+<div class="relative h-52 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Appetizing close-up food photography of braised pork belly Hong Shao Rou in a warm stoneware bowl, glossy caramelized amber-red glaze, tender layers of pork, garnished with star anise and fresh green scallions, warm cream table surface, soft natural side lighting, cozy Chinese home-cooking editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDusQNHn3W5wMcVwN1PAnOra_KEMsry2muJ7xoaCW8fg632oazFKuT3aQ3mysWS0Kyn_9kAR75SXkFASlx_0_UHCViIPwT5NEHC7MiSMiJ8Ei3_sCLb_QCv6g3czKu3NzFm2UhtJt-fSZWE9PIXNp0XAesv137b44wsJ_RMgtdVX7YH9N2JMoB2jVeE8ky2ClbwLvdkCanxKQ-UoK6dC-QwJw-jSAyxneWcTXT8A93c7hIXhR0HikY4ZYAVyaLqcYY"/>
+<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm">下饭硬菜</span>
+<button aria-label="收藏外婆红烧肉" class="fav-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-on-surface truncate">外婆红烧肉</h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">肥而不腻、酱香浓郁的经典家常味</p>
+</div>
+<div class="flex items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                45 分钟
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">format_list_numbered</span>
+                6 步
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">五花肉</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">冰糖</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">生抽</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+<button class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">查看做法</button>
+<button class="add-to-list-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary text-xs font-semibold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>买菜清单</span>
+</button>
+</div>
+</article>
+<!-- Card 2: 蒜蓉粉丝蒸娃娃菜 -->
+<article class="recipe-card bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group" data-category="清淡减脂 15 分钟快手 一人食" data-ingredients="娃娃菜 粉丝 大蒜" data-title="蒜蓉粉丝蒸娃娃菜">
+<div>
+<div class="relative h-52 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Top-down food photography of steamed baby cabbage with glass vermicelli noodles and golden minced garlic sauce in a shallow cream ceramic dish, vibrant red chili flecks and green scallions, light steam rising, warm natural daylight on a wooden table, clean Chinese home-cooking aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWubcUw_3rNJWVmZvFTgQdq5OSNqhVftSukHYONisYOsuK5dFbKbPkKCl7RKR8X2Nx0PPqcNr78MOlUROiCiPBBZoBPGYuXmWwckqE5z2azLxHCo2WKVtcQYS7nn_hFjPJNdY0R_H9sOF4pXUokxzWXb7SsaaMGVMFs3f9qGIDadEinEi6vIuGWVbDoPdjkv1SieQsrOiYB59hNCqBqKIuebnNORf6AOn3VLxhdQvoCIU-hYrKbxai69Rd2qoMflo"/>
+<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm">清淡减脂</span>
+<button aria-label="收藏蒜蓉粉丝蒸娃娃菜" class="fav-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-on-surface truncate">蒜蓉粉丝蒸娃娃菜</h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">蒜香扑鼻、清甜爽口零负担</p>
+</div>
+<div class="flex items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                15 分钟
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">format_list_numbered</span>
+                4 步
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">娃娃菜</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">粉丝</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">大蒜</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+<button class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">查看做法</button>
+<button class="add-to-list-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary text-xs font-semibold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>买菜清单</span>
+</button>
+</div>
+</article>
+<!-- Card 3: 清炖玉米排骨汤 -->
+<article class="recipe-card bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group" data-category="汤羹 两菜一汤" data-ingredients="排骨 甜玉米 胡萝卜" data-title="清炖玉米排骨汤">
+<div>
+<div class="relative h-52 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Cozy editorial food photography of clear Chinese pork rib soup with bright yellow sweet corn rounds and orange carrot chunks in a warm clay pot, gentle steam rising, fresh cilantro garnish, soft cream linen background, warm inviting home-kitchen lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjwBe9ARk-6ZSshiGretSCZY6YKNmp1MN4cG1t4UW9wL3lx64OYanC-t72uBCPw5dtRr1Tbh_CiPD8pRy9SZ5DXMwjfWHIYKhDSmaLtr25C1ZddxLjrVSE_rAWfvWJBfHb0oKclIvAOJQ2JgiluejzTqoxngW5GmzHtHXRlii63PdA6A7wiI1Qb5sgFDy8AIG7LPUVDDDsyZ73cR4voaQtSTKRCl4R-gffBZJbRNgAtpNRX5YuklUsQW7Ys7tNyxg"/>
+<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm">汤羹</span>
+<button aria-label="收藏清炖玉米排骨汤" class="fav-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-on-surface truncate">清炖玉米排骨汤</h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">汤清味鲜、暖胃滋补的家常好汤</p>
+</div>
+<div class="flex items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                50 分钟
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">format_list_numbered</span>
+                4 步
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">排骨</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">甜玉米</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">胡萝卜</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+<button class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">查看做法</button>
+<button class="add-to-list-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary text-xs font-semibold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>买菜清单</span>
+</button>
+</div>
+</article>
+<!-- Card 4: 宫保鸡丁 -->
+<article class="recipe-card bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group" data-category="下饭硬菜 两菜一汤" data-ingredients="鸡腿肉 花生米 干辣椒" data-title="宫保鸡丁">
+<div>
+<div class="relative h-52 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant food photography of authentic Kung Pao Chicken with glossy diced chicken thigh, crunchy golden peanuts, dried red chilies, and green scallions in a handcrafted ceramic plate, warm terracotta and cream tones, appetizing natural kitchen lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtnYH9I-UyvdLHa0WOFiGEKYjqtWg3qIBM8M_dsr8CnqXOmN9ECbCn91RqPepOas8OQv8Z52c64DoU2a2mujbjtB9Bcc9pnSkhgUQLV3A4bNMJ5DTbk1ok9BBgwPqVYXLdlvGk-lPbdAbWdJ86Z8dBXxhK_37diHoNEPbR7uMmiVpJ0NpMZRUx_Z45xAO0ExaK1ISWMt0kUg_hGTZe4c_k0fSYOA6ApcMMM1WeUdMgV7u1ItzT2tccYvFBVDXCWQI"/>
+<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm">下饭硬菜</span>
+<button aria-label="收藏宫保鸡丁" class="fav-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-on-surface truncate">宫保鸡丁</h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">糊辣荔枝口，鸡肉滑嫩花生酥脆</p>
+</div>
+<div class="flex items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                18 分钟
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">format_list_numbered</span>
+                5 步
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">鸡腿肉</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">花生米</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">干辣椒</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+<button class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">查看做法</button>
+<button class="add-to-list-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary text-xs font-semibold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>买菜清单</span>
+</button>
+</div>
+</article>
+<!-- Card 5: 葱油拌面 -->
+<article class="recipe-card bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group" data-category="15 分钟快手 一人食" data-ingredients="挂面 小葱 生抽" data-title="葱油拌面">
+<div>
+<div class="relative h-52 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Editorial food photography of Shanghai scallion oil noodles in a warm ceramic bowl, glossy soy-glazed wheat noodles topped with crispy caramelized dark scallions, wooden chopsticks resting beside, warm cream linen background, soft morning sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZHbhiFQ_U56w9F7-HoksB0lRIAfJ_cLUs8qxhUR5KZEjV7F4c1T35BBu8pPlpvIPoR_wq2U_QmLrRhk5xsru8DbyyQWtB0l6vHTJTKdbcTP9T-I5PWFo0nPMpjmzyq8Ymmys6nN5g_KMz1wVHqEe43BxHQMQOfzIV4E4mXUqvzTh3on5mwvO2Il5_aP9rztrRyXut9NPhtX5vtFl9qkCJSBPna1uV4AbZZ6klB0mnvmTq53LBmuvK2a8_aytMqhw"/>
+<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm">15 分钟快手</span>
+<button aria-label="收藏葱油拌面" class="fav-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-on-surface truncate">葱油拌面</h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">焦香葱油裹满筋道面条，简单却满足</p>
+</div>
+<div class="flex items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                12 分钟
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">format_list_numbered</span>
+                3 步
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">挂面</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">小葱</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">生抽</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+<button class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">查看做法</button>
+<button class="add-to-list-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary text-xs font-semibold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>买菜清单</span>
+</button>
+</div>
+</article>
+<!-- Card 6: 青椒土豆丝 -->
+<article class="recipe-card bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group" data-category="15 分钟快手 一人食" data-ingredients="土豆 青椒 米醋" data-title="青椒土豆丝">
+<div>
+<div class="relative h-52 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Crisp editorial food photography of stir-fried shredded potatoes with bright green bell peppers in a warm off-white ceramic plate, subtle glistening oil and dried chili bits, warm wooden table, natural home-kitchen daylight, appetizing Chinese home-cooking style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDor__0oL9Uv2LJIy24LXzwuhmjqpf_MFYmwuVGtN7sAuA-4_40wK50E-JTpGoS_FfPGejCmW_544efgBJ7MW_CCrgAb3SA22MZRvMoJ7tYIc7XYnrXhgkwC5TN5__H9ldSZRR6o13aYCOfUoJhRPuXbJdCgfSsfdCyMIgaMBJMG8OPS3fgpuOw47qRrpYiJ0QhFeUGN2TPDU6jF61VC8BpB2GB1jgitEhCslvzJxFe0WLYzlOKruc69ZOsfeE1sJg"/>
+<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-on-surface text-xs font-semibold shadow-sm">15 分钟快手</span>
+<button aria-label="收藏青椒土豆丝" class="fav-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-md text-on-surface-variant hover:text-primary flex items-center justify-center shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-on-surface truncate">青椒土豆丝</h3>
+<p class="text-xs text-on-surface-variant line-clamp-1">酸辣爽脆、国民级快手下饭菜</p>
+</div>
+<div class="flex items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                10 分钟
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">format_list_numbered</span>
+                3 步
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">土豆</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">青椒</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs">米醋</span>
+</div>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+<button class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">查看做法</button>
+<button class="add-to-list-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary text-xs font-semibold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>买菜清单</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+</div>
+<script>
+  (() => {
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const recipeCards = document.querySelectorAll('.recipe-card');
+    const searchInput = document.getElementById('recipe-search');
+    const recipeCount = document.getElementById('recipe-count');
+
+    let activeFilter = '全部';
+    let searchQuery = '';
+
+    function applyFilters() {
+      let visibleCount = 0;
+      recipeCards.forEach((card) => {
+        const categories = card.dataset.category || '';
+        const title = (card.dataset.title || '').toLowerCase();
+        const ingredients = (card.dataset.ingredients || '').toLowerCase();
+
+        const matchesCategory = activeFilter === '全部' || categories.includes(activeFilter);
+        const matchesSearch = !searchQuery || title.includes(searchQuery) || ingredients.includes(searchQuery);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      if (recipeCount) {
+        recipeCount.textContent = `共 ${visibleCount} 道推荐`;
+      }
+    }
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFilter = chip.dataset.filter || '全部';
+        filterChips.forEach((c) => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+    }
+
+    // Hero Randomizer
+    const spotlightDishes = [
+      { title: '番茄滑蛋牛肉饭', subtitle: '高蛋白 · 超下饭', time: '15 分钟', steps: '4 步' },
+      { title: '外婆红烧肉', subtitle: '肥而不腻 · 酱香浓郁', time: '45 分钟', steps: '6 步' },
+      { title: '宫保鸡丁', subtitle: '糊辣荔枝口 · 酥脆花生', time: '18 分钟', steps: '5 步' },
+      { title: '葱油拌面', subtitle: '焦香葱油 · 12 分钟开吃', time: '12 分钟', steps: '3 步' },
+      { title: '蒜蓉粉丝蒸娃娃菜', subtitle: '清甜爽口 · 零负担', time: '15 分钟', steps: '4 步' }
+    ];
+
+    const randomizeBtn = document.getElementById('randomize-btn');
+    const heroTitle = document.getElementById('hero-dish-title');
+    const heroSubtitle = document.getElementById('hero-dish-subtitle');
+    const heroTime = document.getElementById('hero-dish-time');
+    const heroSteps = document.getElementById('hero-dish-steps');
+    let currentIndex = 0;
+
+    if (randomizeBtn && heroTitle) {
+      randomizeBtn.addEventListener('click', () => {
+        let nextIndex = Math.floor(Math.random() * spotlightDishes.length);
+        if (nextIndex === currentIndex) {
+          nextIndex = (currentIndex + 1) % spotlightDishes.length;
+        }
+        currentIndex = nextIndex;
+        const dish = spotlightDishes[currentIndex];
+
+        heroTitle.style.opacity = '0';
+        setTimeout(() => {
+          heroTitle.textContent = dish.title;
+          heroSubtitle.textContent = dish.subtitle;
+          heroTime.textContent = dish.time;
+          heroSteps.textContent = dish.steps;
+          heroTitle.style.opacity = '1';
+        }, 160);
+      });
+    }
+
+    // Favorite Toggle
+    document.querySelectorAll('.fav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFav = btn.classList.toggle('text-primary');
+        btn.classList.toggle('text-on-surface-variant', !isFav);
+        if (icon) {
+          icon.style.fontVariationSettings = isFav ? "'FILL' 1" : "'FILL' 0";
+        }
+      });
+    });
+
+    // Add to Shopping List Toggle
+    document.querySelectorAll('.add-to-list-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isAdded = btn.dataset.added === 'true';
+        btn.dataset.added = String(!isAdded);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const label = btn.querySelector('span:last-child');
+        if (!isAdded) {
+          if (icon) icon.textContent = 'check';
+          if (label) label.textContent = '已加入清单';
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          btn.classList.add('bg-primary', 'text-on-primary');
+        } else {
+          if (icon) icon.textContent = 'add';
+          if (label) label.textContent = '买菜清单';
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        }
+      });
+    });
+  })();
+</script></main></div></body></html>

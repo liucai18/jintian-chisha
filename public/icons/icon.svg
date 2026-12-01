@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="tomatoBg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F06B4E" />
+      <stop offset="100%" stop-color="#D94B2E" />
+    </linearGradient>
+    <linearGradient id="steamGrad" x1="256" y1="96" x2="256" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#tomatoBg)" />
+  <rect x="16" y="16" width="480" height="480" rx="104" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" />
+
+  <!-- Rising warm steam -->
+  <path d="M196 188C196 164 216 154 216 130C216 116 208 106 202 100" stroke="url(#steamGrad)" stroke-width="18" stroke-linecap="round" />
+  <path d="M256 176C256 150 278 140 278 112C278 98 270 88 264 82" stroke="url(#steamGrad)" stroke-width="18" stroke-linecap="round" />
+  <path d="M316 188C316 164 336 154 336 130C336 116 328 106 322 100" stroke="url(#steamGrad)" stroke-width="18" stroke-linecap="round" />
+
+  <!-- Chopsticks -->
+  <path d="M308 214L402 126" stroke="#FDE5DF" stroke-width="16" stroke-linecap="round" />
+  <path d="M332 230L420 156" stroke="#FDE5DF" stroke-width="16" stroke-linecap="round" />
+
+  <!-- Warm Rice Bowl -->
+  <path d="M114 246C114 236 122 228 132 228H380C390 228 398 236 398 246V254C398 332 336 392 256 392C176 392 114 332 114 254V246Z" fill="#FAF8F5" />
+  <!-- Bowl Base -->
+  <rect x="200" y="384" width="112" height="28" rx="14" fill="#F5E3DC" />
+  <!-- Basil garnish accent -->
+  <circle cx="256" cy="288" r="24" fill="#3A8F5D" />
+  <path d="M244 288C244 280 252 274 264 274C264 286 256 294 244 294Z" fill="#E7F4EC" />
+</svg>

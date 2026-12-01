@@ -1,0 +1,32 @@
+{
+  "name": "projects/17034416753982719900",
+  "projectId": "17034416753982719900",
+  "title": "今天吃啥 - 每日做菜推荐",
+  "deviceType": "DESKTOP",
+  "Last Sync Time": "2026-12-01T19:26:20+08:00",
+  "designSystem": {
+    "assetId": "1550730075588606066",
+    "name": "assets/1550730075588606066",
+    "displayName": "温暖现代烟火气 · Warm Kitchen Editorial"
+  },
+  "screens": {
+    "desktop-home": {
+      "id": "43b49b0e380f4f9eab8cea076877c4d8",
+      "sourceScreen": "projects/17034416753982719900/screens/43b49b0e380f4f9eab8cea076877c4d8",
+      "title": "今天吃啥 · 今日推荐 (Desktop)",
+      "deviceType": "DESKTOP",
+      "width": 1440,
+      "height": 900,
+      "renderedSize": "2560x3284"
+    },
+    "mobile-home": {
+      "id": "a1e37897fe9c4637a429a3c27ad11239",
+      "sourceScreen": "projects/17034416753982719900/screens/a1e37897fe9c4637a429a3c27ad11239",
+      "title": "今天吃啥 · 移动端今日推荐 (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 844,
+      "renderedSize": "780x3480"
+    }
+  }
+}

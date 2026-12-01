@@ -1,0 +1,51 @@
+{
+  "project": "今天吃啥 - 每日做菜推荐",
+  "projectId": "17034416753982719900",
+  "theme": {
+    "colors": {
+      "primary": {
+        "DEFAULT": "#E85D3F",
+        "hover": "#D54C2F",
+        "container": "#FDE5DF",
+        "containerDark": "#3D211B",
+        "onPrimary": "#FFFFFF",
+        "onContainer": "#6B1D0C"
+      },
+      "basil": {
+        "DEFAULT": "#3A8F5D",
+        "hover": "#2F784D",
+        "container": "#E7F4EC",
+        "containerDark": "#1A3124",
+        "onBasil": "#FFFFFF"
+      },
+      "surface": {
+        "light": "#FAF8F5",
+        "cardLight": "#FFFFFF",
+        "lowLight": "#F5F1EA",
+        "highLight": "#EAE3D8",
+        "dark": "#141210",
+        "cardDark": "#201D1A",
+        "lowDark": "#1B1815",
+        "highDark": "#2B2622"
+      },
+      "text": {
+        "primaryLight": "#2C2623",
+        "secondaryLight": "#6E655F",
+        "primaryDark": "#F5F0EB",
+        "secondaryDark": "#A89F96"
+      }
+    },
+    "borderRadius": {
+      "card": "20px",
+      "pill": "9999px"
+    },
+    "typography": {
+      "sans": ["PingFang SC", "Noto Sans SC", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+      "numeric": "tabular-nums"
+    },
+    "spacing": {
+      "sidebarWidth": "272px",
+      "mobileBottomNavHeight": "68px"
+    }
+  }
+}
