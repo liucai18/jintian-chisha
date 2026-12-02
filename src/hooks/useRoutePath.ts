@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { RECIPES } from '../data/mockData';
-import { COLLECTION_PAGES } from '../data/seoData';
+import { COLLECTION_PAGES, DEFAULT_SITE_URL } from '../data/seoData';
 
 export type AppRoute =
   | { readonly kind: 'home' }
@@ -37,7 +37,8 @@ function updateHeadMeta(title: string, description: string, canonicalPath: strin
   }
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   if (canonicalLink) {
-    canonicalLink.setAttribute('href', `${window.location.origin}${canonicalPath}`);
+    const baseUrl = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+    canonicalLink.setAttribute('href', `${baseUrl}${canonicalPath}`);
   }
 }
 
