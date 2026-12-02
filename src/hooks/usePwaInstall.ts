@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: readonly string[];
@@ -40,6 +41,7 @@ export function usePwaInstall() {
     const handleAppInstalled = () => {
       setDeferredPrompt(null);
       setIsStandalone(true);
+      trackEvent('pwa_installed');
     };
 
     const handleOnline = () => setIsOnline(true);
@@ -74,6 +76,7 @@ export function usePwaInstall() {
     await deferredPrompt.prompt();
     const result = await deferredPrompt.userChoice;
     setDeferredPrompt(null);
+    trackEvent('pwa_install_prompt', { accepted: result.outcome === 'accepted' });
     return result.outcome === 'accepted';
   }, [deferredPrompt]);
 

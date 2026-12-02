@@ -15,6 +15,7 @@ import RecipeDetailPage from './pages/RecipeDetailPage';
 import SavedAndShoppingPage from './pages/SavedAndShoppingPage';
 import TodayRecommendPage from './pages/TodayRecommendPage';
 import type { Recipe, TabKey } from './types/kitchen';
+import { trackEvent } from './utils/analytics';
 
 export interface AppProps {
   readonly className?: string;
@@ -38,6 +39,7 @@ export const App: React.FC<AppProps> = ({ className = '' }) => {
   };
 
   const handleOpenRecipeDetail = (recipe: Recipe) => {
+    trackEvent('recipe_open', { recipeId: recipe.id, title: recipe.title });
     navigate(`/recipes/${recipe.id}`);
   };
 

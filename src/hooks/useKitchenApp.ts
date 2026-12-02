@@ -10,6 +10,7 @@ import type {
   TabKey,
 } from '../types/kitchen';
 import { useLocalStorage } from './useLocalStorage';
+import { trackEvent } from '../utils/analytics';
 
 const INITIAL_SHOPPING_LIST: readonly ShoppingItem[] = [
   {
@@ -141,13 +142,32 @@ export function useKitchenApp() {
       setIsFlipping(false);
     }, 430);
     showToast(`今日翻牌选中：${picked.title}`);
-  }, [filteredRecipes, spotlightId, showToast]);
+    trackEvent('random_draw', { dish: picked.title, filter: activeFilter });
+  }, [filteredRecipes, spotlightId, showToast, activeFilter]);
+
+  const selectFilterTag = useCallback((tag: FilterTag) => {
+    setActiveFilter(tag);
+    trackEvent('filter_select', { tag });
+  }, []);
+
+  const selectTabKey = useCallback(
+    (tab: TabKey) => {
+      setActiveTab(tab);
+      trackEvent('tab_switch', { tab });
+    },
+    [setActiveTab]
+  );
 
   const toggleFavorite = useCallback(
     (recipeId: string) => {
       const recipe = RECIPES.find((r) => r.id === recipeId);
       setFavorites((prev) => {
         const exists = prev.includes(recipeId);
+        trackEvent('toggle_favorite', {
+          recipeId,
+          title: recipe?.title ?? recipeId,
+          action: exists ? 'remove' : 'add',
+        });
         if (exists) {
           showToast(recipe ? `已取消收藏「${recipe.title}」` : '已取消收藏');
           return prev.filter((id) => id !== recipeId);
@@ -164,6 +184,11 @@ export function useKitchenApp() {
       const recipe = RECIPES.find((r) => r.id === recipeId);
       setRecentEaten((prev) => {
         const exists = prev.some((entry) => entry.recipeId === recipeId);
+        trackEvent('toggle_recent_eaten', {
+          recipeId,
+          title: recipe?.title ?? recipeId,
+          action: exists ? 'remove' : 'add',
+        });
         if (exists) {
           showToast(recipe ? `已将「${recipe.title}」移出最近吃过` : '已移出最近吃过');
           return prev.filter((entry) => entry.recipeId !== recipeId);
@@ -212,6 +237,10 @@ export function useKitchenApp() {
         return Array.from(map.values());
       });
       showToast(`已将「${recipeTitle}」${ingredientsToAdd.length} 样食材加入买菜清单`);
+      trackEvent('add_to_shopping_list', {
+        recipe: recipeTitle,
+        count: ingredientsToAdd.length,
+      });
     },
     [setShoppingList, showToast]
   );
@@ -277,11 +306,16 @@ export function useKitchenApp() {
 
   const toggleFridgeIngredient = useCallback(
     (ingredient: string) => {
-      setFridgeIngredients((prev) =>
-        prev.includes(ingredient)
+      setFridgeIngredients((prev) => {
+        const exists = prev.includes(ingredient);
+        trackEvent('fridge_ingredient', {
+          ingredient,
+          action: exists ? 'remove' : 'add',
+        });
+        return exists
           ? prev.filter((item) => item !== ingredient)
-          : [...prev, ingredient]
-      );
+          : [...prev, ingredient];
+      });
     },
     [setFridgeIngredients]
   );
@@ -292,6 +326,10 @@ export function useKitchenApp() {
       if (!trimmed) return;
       setCustomIngredients((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
       setFridgeIngredients((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+      trackEvent('fridge_ingredient', {
+        ingredient: trimmed,
+        action: 'custom_add',
+      });
       showToast(`已加入冰箱食材「${trimmed}」`);
     },
     [setCustomIngredients, setFridgeIngredients, showToast]
@@ -331,9 +369,9 @@ export function useKitchenApp() {
 
   return {
     activeTab,
-    setActiveTab,
+    setActiveTab: selectTabKey,
     activeFilter,
-    setActiveFilter,
+    setActiveFilter: selectFilterTag,
     searchQuery,
     setSearchQuery,
     avoidRecent,

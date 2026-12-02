@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 function playCompletionChime() {
   try {
@@ -65,13 +66,17 @@ export function useCookingTimer(defaultMinutes = 5) {
     setSecondsLeft(secs);
     setIsFinished(false);
     setIsRunning(true);
+    trackEvent('cooking_timer_start', { minutes });
   }, []);
 
   const toggle = useCallback(() => {
     setIsFinished(false);
     setIsRunning((prev) => {
-      if (!prev && secondsLeft === 0) {
-        setSecondsLeft(totalSeconds);
+      if (!prev) {
+        if (secondsLeft === 0) {
+          setSecondsLeft(totalSeconds);
+        }
+        trackEvent('cooking_timer_start', { minutes: Math.round(totalSeconds / 60) });
       }
       return !prev;
     });

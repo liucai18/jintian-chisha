@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 const THEME_STORAGE_KEY = 'jintian-chisha-theme';
 
@@ -36,7 +37,11 @@ export function useTheme() {
   }, [isDark]);
 
   const toggleTheme = useCallback(() => {
-    setIsDark((prev) => !prev);
+    setIsDark((prev) => {
+      const next = !prev;
+      trackEvent('theme_toggle', { theme: next ? 'dark' : 'light' });
+      return next;
+    });
   }, []);
 
   return { isDark, toggleTheme } as const;
