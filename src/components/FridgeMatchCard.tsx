@@ -114,13 +114,16 @@ export const FridgeMatchCard: React.FC<FridgeMatchCardProps> = ({
       </div>
 
       <div className="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-        <button
+        <a
           className="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full bg-surface-low dark:bg-surface-high-dark text-xs font-semibold text-ink dark:text-ink-dark hover:text-primary transition-colors cursor-pointer"
-          onClick={() => onOpenDetail(recipe)}
-          type="button"
+          href={`/recipes/${recipe.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenDetail(recipe);
+          }}
         >
           查看做法
-        </button>
+        </a>
 
         {missingRequired.length > 0 ? (
           <button
@@ -132,14 +135,17 @@ export const FridgeMatchCard: React.FC<FridgeMatchCardProps> = ({
             <span>缺料加清单</span>
           </button>
         ) : (
-          <button
+          <a
             className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-basil hover:bg-basil-hover text-white text-xs font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
-            onClick={() => onOpenDetail(recipe)}
-            type="button"
+            href={`/recipes/${recipe.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenDetail(recipe);
+            }}
           >
             <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
             <span>立即开做</span>
-          </button>
+          </a>
         )}
       </div>
     </article>

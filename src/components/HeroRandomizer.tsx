@@ -70,14 +70,21 @@ export const HeroRandomizer: React.FC<HeroRandomizerProps> = ({
                 </button>
               </div>
 
-              <div className="cursor-pointer group" onClick={() => onOpenDetail(recipe)}>
+              <a
+                className="block group"
+                href={`/recipes/${recipe.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenDetail(recipe);
+                }}
+              >
                 <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-ink dark:text-ink-dark group-hover:text-primary transition-colors">
                   {recipe.title}
                 </h2>
                 <p className="text-sm text-ink-muted dark:text-ink-muted-dark mt-1.5">
                   {recipe.tagline}
                 </p>
-              </div>
+              </a>
 
               <div className="flex flex-wrap items-center gap-2 pt-1 tabular-nums">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-low dark:bg-surface-high-dark text-ink dark:text-ink-dark text-xs font-semibold">
@@ -114,14 +121,22 @@ export const HeroRandomizer: React.FC<HeroRandomizerProps> = ({
 
           {/* Right visual dish stage + action buttons */}
           <div className="lg:col-span-6 relative min-h-[220px] md:min-h-[300px] lg:min-h-[330px] overflow-hidden group">
-            <div className="w-full h-full cursor-pointer" onClick={() => onOpenDetail(recipe)}>
+            <a
+              aria-label={`查看${recipe.title}详情`}
+              className="block w-full h-full"
+              href={`/recipes/${recipe.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenDetail(recipe);
+              }}
+            >
               <RecipePhoto
-                alt={recipe.title}
+                alt={`${recipe.title}成品图`}
                 className="w-full h-56 md:h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 fallbackEmoji={recipe.fallbackEmoji}
                 src={recipe.imageUrl}
               />
-            </div>
+            </a>
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />
 
             <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-xs font-semibold">
@@ -130,14 +145,17 @@ export const HeroRandomizer: React.FC<HeroRandomizerProps> = ({
 
             <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <button
+                <a
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-card/95 dark:bg-surface-card-dark/95 backdrop-blur-md text-ink dark:text-ink-dark text-xs font-bold shadow-sm hover:bg-surface-card dark:hover:bg-surface-high-dark active:scale-95 transition-all cursor-pointer"
-                  onClick={() => onOpenDetail(recipe)}
-                  type="button"
+                  href={`/recipes/${recipe.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenDetail(recipe);
+                  }}
                 >
                   <BookOpen className="w-3.5 h-3.5 text-primary" />
                   <span>查看做法</span>
-                </button>
+                </a>
                 <button
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
                   onClick={() => onAddToShopping(recipe)}

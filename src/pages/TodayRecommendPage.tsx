@@ -4,6 +4,7 @@ import FilterBar from '../components/FilterBar';
 import HeroRandomizer from '../components/HeroRandomizer';
 import RecipeCard from '../components/RecipeCard';
 import { APP_META } from '../data/mockData';
+import { COLLECTION_PAGES } from '../data/seoData';
 import type { FilterTag, Recipe } from '../types/kitchen';
 
 export interface TodayRecommendPageProps {
@@ -21,6 +22,7 @@ export interface TodayRecommendPageProps {
   readonly onToggleAvoidRecent: () => void;
   readonly onDrawRandom: () => void;
   readonly onOpenDetail: (recipe: Recipe) => void;
+  readonly onNavigate: (path: string) => void;
   readonly onToggleFavorite: (recipeId: string) => void;
   readonly onAddToShopping: (recipe: Recipe) => void;
 }
@@ -40,6 +42,7 @@ export const TodayRecommendPage: React.FC<TodayRecommendPageProps> = ({
   onToggleAvoidRecent,
   onDrawRandom,
   onOpenDetail,
+  onNavigate,
   onToggleFavorite,
   onAddToShopping,
 }) => {
@@ -141,6 +144,32 @@ export const TodayRecommendPage: React.FC<TodayRecommendPageProps> = ({
             ))}
           </div>
         )}
+      </section>
+
+      <section className="rounded-card bg-surface-card dark:bg-surface-card-dark border border-surface-border dark:border-surface-border-dark p-5 flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-extrabold text-ink dark:text-ink-dark">
+            专题菜谱合集直达
+          </h2>
+          <span className="text-[11px] text-ink-muted dark:text-ink-muted-dark">
+            按场景与耗时快速浏览
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {COLLECTION_PAGES.map((col) => (
+            <a
+              className="px-3.5 py-1.5 rounded-full bg-surface-low dark:bg-surface-high-dark text-xs font-semibold text-ink-muted dark:text-ink-muted-dark hover:text-primary hover:bg-primary-container/60 dark:hover:bg-primary-container-dark/60 transition-colors"
+              href={`/collections/${col.slug}`}
+              key={col.slug}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/collections/${col.slug}`);
+              }}
+            >
+              {col.tag}
+            </a>
+          ))}
+        </div>
       </section>
 
       <footer className="py-4 flex flex-col items-center justify-center gap-1.5 text-ink-subtle dark:text-ink-subtle-dark text-xs">

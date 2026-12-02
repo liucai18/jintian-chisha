@@ -25,16 +25,23 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
   return (
     <article className="group rounded-card bg-surface-card dark:bg-surface-card-dark border border-surface-border dark:border-surface-border-dark shadow-kitchen hover:shadow-kitchen-hover dark:shadow-kitchen-dark hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between">
       <div>
-        <div
-          className="relative h-48 md:h-52 w-full overflow-hidden cursor-pointer bg-surface-low dark:bg-surface-low-dark"
-          onClick={() => onOpenDetail(recipe)}
-        >
-          <RecipePhoto
-            alt={recipe.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            fallbackEmoji={recipe.fallbackEmoji}
-            src={recipe.imageUrl}
-          />
+        <div className="relative h-48 md:h-52 w-full overflow-hidden bg-surface-low dark:bg-surface-low-dark">
+          <a
+            aria-label={`查看${recipe.title}做法`}
+            className="block w-full h-full"
+            href={`/recipes/${recipe.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenDetail(recipe);
+            }}
+          >
+            <RecipePhoto
+              alt={`${recipe.title}家常菜成品图`}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              fallbackEmoji={recipe.fallbackEmoji}
+              src={recipe.imageUrl}
+            />
+          </a>
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
 
           <span
@@ -71,14 +78,21 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
         </div>
 
         <div className="p-4 md:p-5 flex flex-col gap-3">
-          <div className="cursor-pointer" onClick={() => onOpenDetail(recipe)}>
-            <h3 className="text-lg font-extrabold tracking-tight text-ink dark:text-ink-dark group-hover:text-primary transition-colors truncate">
+          <a
+            className="block group/link"
+            href={`/recipes/${recipe.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenDetail(recipe);
+            }}
+          >
+            <h3 className="text-lg font-extrabold tracking-tight text-ink dark:text-ink-dark group-hover/link:text-primary group-hover:text-primary transition-colors truncate">
               {recipe.title}
             </h3>
             <p className="text-xs text-ink-muted dark:text-ink-muted-dark line-clamp-1 mt-1">
               {recipe.tagline}
             </p>
-          </div>
+          </a>
 
           <div className="flex items-center gap-2 tabular-nums">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-low dark:bg-surface-high-dark text-ink dark:text-ink-dark text-xs font-semibold">
@@ -105,13 +119,16 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
       </div>
 
       <div className="px-4 md:px-5 pb-4 md:pb-5 pt-1 flex items-center justify-between gap-2">
-        <button
+        <a
           className="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full bg-surface-low dark:bg-surface-high-dark text-xs font-semibold text-ink dark:text-ink-dark hover:text-primary transition-colors cursor-pointer"
-          onClick={() => onOpenDetail(recipe)}
-          type="button"
+          href={`/recipes/${recipe.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenDetail(recipe);
+          }}
         >
           查看做法
-        </button>
+        </a>
         <button
           className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary-container dark:bg-primary-container-dark text-primary-on-container dark:text-primary-on-container-dark hover:bg-primary hover:text-white text-xs font-bold transition-colors cursor-pointer active:scale-95"
           onClick={() => onAddToShopping(recipe)}
