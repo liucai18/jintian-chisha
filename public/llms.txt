@@ -2,9 +2,9 @@
 
 > 温暖现代烟火气的每日中式家常菜推荐、冰箱清库存智能配菜与分类买菜清单工具（支持 PWA 离线安装与深浅色双模式，无广告、免登录）。
 
-- 主站入口: https://jintian-chisha.pages.dev/
-- 完整菜谱知识库: https://jintian-chisha.pages.dev/llms-full.txt
-- 站点地图: https://jintian-chisha.pages.dev/sitemap.xml
+- 主站入口: https://haochi.eu.cc/
+- 完整菜谱知识库: https://haochi.eu.cc/llms-full.txt
+- 站点地图: https://haochi.eu.cc/sitemap.xml
 
 ## 核心工具能力
 - **今日推荐随机翻牌**（「帮我选一道」）：按耗时与风味筛选并自动避开最近吃过的菜品。
@@ -12,32 +12,32 @@
 - **分类买菜清单与烹饪计时器**：自动按蔬菜、肉蛋、调料汇总待买清单，每道菜内置分步烹饪倒计时器。
 
 ## 精选专题合集
-- [15 分钟快手](https://jintian-chisha.pages.dev/collections/15-minutes): 精选 15 分钟内即可出锅的中式快手家常菜，包含青椒土豆丝、番茄炒蛋、葱油拌面、麻婆豆腐等，附详细食材与烹饪倒计时。
-- [下饭硬菜](https://jintian-chisha.pages.dev/collections/hard-dishes): 汇集外婆红烧肉、宫保鸡丁、川味麻婆豆腐、经典糖醋排骨、番茄土豆炖牛腩等经典下饭硬菜，含秘制调味比例与做法步骤。
-- [清淡减脂](https://jintian-chisha.pages.dev/collections/light-fit): 低脂高蛋白中式减脂餐菜谱合集，涵盖蒜蓉西兰花炒虾仁、葱油清蒸鲈鱼、蒜香嫩煎鸡胸肉、鲜嫩豆腐煲青菜等健康菜品。
-- [汤羹](https://jintian-chisha.pages.dev/collections/soups): 精选清炖玉米排骨汤、冬瓜丸子鲜汤、番茄紫菜蛋花汤、鲜嫩豆腐煲青菜等家常滋补暖胃汤羹，步骤清晰零失败。
-- [一人食](https://jintian-chisha.pages.dev/collections/solo): 专为独居上班族打造的一人食菜谱合集，包含番茄滑蛋牛肉饭、日式照烧鸡腿饭、黄金什锦蛋炒饭、葱油拌面等一锅端美味。
-- [两菜一汤](https://jintian-chisha.pages.dev/collections/combo): 适合 2–3 人家庭晚餐的两菜一汤经典搭配菜谱，荤素均衡、汤菜相宜，支持一键生成分类买菜清单。
+- [15 分钟快手](https://haochi.eu.cc/collections/15-minutes): 精选 15 分钟内即可出锅的中式快手家常菜，包含青椒土豆丝、番茄炒蛋、葱油拌面、麻婆豆腐等，附详细食材与烹饪倒计时。
+- [下饭硬菜](https://haochi.eu.cc/collections/hard-dishes): 汇集外婆红烧肉、宫保鸡丁、川味麻婆豆腐、经典糖醋排骨、番茄土豆炖牛腩等经典下饭硬菜，含秘制调味比例与做法步骤。
+- [清淡减脂](https://haochi.eu.cc/collections/light-fit): 低脂高蛋白中式减脂餐菜谱合集，涵盖蒜蓉西兰花炒虾仁、葱油清蒸鲈鱼、蒜香嫩煎鸡胸肉、鲜嫩豆腐煲青菜等健康菜品。
+- [汤羹](https://haochi.eu.cc/collections/soups): 精选清炖玉米排骨汤、冬瓜丸子鲜汤、番茄紫菜蛋花汤、鲜嫩豆腐煲青菜等家常滋补暖胃汤羹，步骤清晰零失败。
+- [一人食](https://haochi.eu.cc/collections/solo): 专为独居上班族打造的一人食菜谱合集，包含番茄滑蛋牛肉饭、日式照烧鸡腿饭、黄金什锦蛋炒饭、葱油拌面等一锅端美味。
+- [两菜一汤](https://haochi.eu.cc/collections/combo): 适合 2–3 人家庭晚餐的两菜一汤经典搭配菜谱，荤素均衡、汤菜相宜，支持一键生成分类买菜清单。
 
 ## 全部家常菜谱（共 21 道）
-- [番茄滑蛋牛肉饭](https://jintian-chisha.pages.dev/recipes/tomato-egg-beef-rice): 高蛋白 · 极其下饭 · 汤汁浓郁（耗时 15 分钟，4 步，约 560 kcal）
-- [外婆红烧肉](https://jintian-chisha.pages.dev/recipes/grandma-braised-pork): 肥而不腻、酱香浓郁的经典家常味（耗时 45 分钟，4 步，约 720 kcal）
-- [蒜蓉粉丝蒸娃娃菜](https://jintian-chisha.pages.dev/recipes/garlic-vermicelli-baby-cabbage): 蒜香扑鼻、清甜爽口零负担（耗时 15 分钟，4 步，约 240 kcal）
-- [清炖玉米排骨汤](https://jintian-chisha.pages.dev/recipes/corn-pork-rib-soup): 汤清味鲜、暖胃滋补的家常好汤（耗时 50 分钟，4 步，约 410 kcal）
-- [宫保鸡丁](https://jintian-chisha.pages.dev/recipes/kung-pao-chicken): 糊辣荔枝口，鸡肉滑嫩花生酥脆（耗时 18 分钟，4 步，约 490 kcal）
-- [葱油拌面](https://jintian-chisha.pages.dev/recipes/scallion-oil-noodles): 焦香葱油裹满筋道面条，简单却满足（耗时 12 分钟，3 步，约 440 kcal）
-- [青椒土豆丝](https://jintian-chisha.pages.dev/recipes/stir-fried-potato-shreds): 酸辣爽脆、国民级快手下饭菜（耗时 10 分钟，3 步，约 210 kcal）
-- [蒜蓉西兰花炒虾仁](https://jintian-chisha.pages.dev/recipes/garlic-broccoli-shrimp): 低卡高纤爽口开胃，虾仁 Q 弹鲜嫩（耗时 12 分钟，3 步，约 285 kcal）
-- [冬瓜丸子鲜汤](https://jintian-chisha.pages.dev/recipes/winter-melon-meatball-soup): 汤清味鲜，冬瓜软烂入味，暖身无负担（耗时 20 分钟，4 步，约 260 kcal）
-- [日式照烧鸡腿饭](https://jintian-chisha.pages.dev/recipes/teriyaki-chicken-rice): 酱汁浓郁裹满米饭，外焦里嫩超满足（耗时 18 分钟，4 步，约 590 kcal）
-- [家常番茄炒蛋](https://jintian-chisha.pages.dev/recipes/tomato-scrambled-eggs): 国民第一下饭快手菜，酸甜嫩滑 8 分钟出锅（耗时 8 分钟，3 步，约 310 kcal）
-- [鲜嫩豆腐煲青菜](https://jintian-chisha.pages.dev/recipes/tofu-greens-pot): 温润清甜低脂高蛋白，十分钟暖胃快手（耗时 12 分钟，3 步，约 220 kcal）
-- [蒜香嫩煎鸡胸肉](https://jintian-chisha.pages.dev/recipes/garlic-chicken-breast): 低脂不柴、外焦里嫩的减脂增肌主力菜（耗时 14 分钟，3 步，约 320 kcal）
-- [川味麻婆豆腐](https://jintian-chisha.pages.dev/recipes/mapo-tofu): 麻辣鲜香嫩烫，连吃两碗米饭的下饭神菜（耗时 14 分钟，4 步，约 390 kcal）
-- [葱油清蒸鲈鱼](https://jintian-chisha.pages.dev/recipes/steamed-sea-bass): 鱼肉蒜瓣雪白鲜嫩，低脂高蛋白零失败（耗时 15 分钟，3 步，约 290 kcal）
-- [黄金什锦蛋炒饭](https://jintian-chisha.pages.dev/recipes/egg-fried-rice): 粒粒金黄分明、10 分钟清光冰箱余粮（耗时 10 分钟，3 步，约 480 kcal）
-- [番茄土豆炖牛腩](https://jintian-chisha.pages.dev/recipes/braised-beef-potatoes): 牛腩软烂入味、土豆沙糯融汤的硬核暖锅（耗时 55 分钟，4 步，约 640 kcal）
-- [少油鱼香茄子煲](https://jintian-chisha.pages.dev/recipes/fish-flavored-eggplant): 酸甜微辣蒜香浓郁，不用油炸也软糯入味（耗时 18 分钟，4 步，约 360 kcal）
-- [番茄紫菜蛋花汤](https://jintian-chisha.pages.dev/recipes/seaweed-egg-drop-soup): 6 分钟搞定的零难度鲜汤，搭啥主食都清爽（耗时 6 分钟，3 步，约 135 kcal）
-- [蚝油蒜蓉生菜](https://jintian-chisha.pages.dev/recipes/oyster-sauce-greens): 清脆爽口解腻百搭，7 分钟补足今日青菜量（耗时 7 分钟，3 步，约 120 kcal）
-- [经典糖醋排骨](https://jintian-chisha.pages.dev/recipes/sweet-sour-ribs): 酸甜适口色泽红亮，咬一口外酥里嫩（耗时 35 分钟，4 步，约 610 kcal）
+- [番茄滑蛋牛肉饭](https://haochi.eu.cc/recipes/tomato-egg-beef-rice): 高蛋白 · 极其下饭 · 汤汁浓郁（耗时 15 分钟，4 步，约 560 kcal）
+- [外婆红烧肉](https://haochi.eu.cc/recipes/grandma-braised-pork): 肥而不腻、酱香浓郁的经典家常味（耗时 45 分钟，4 步，约 720 kcal）
+- [蒜蓉粉丝蒸娃娃菜](https://haochi.eu.cc/recipes/garlic-vermicelli-baby-cabbage): 蒜香扑鼻、清甜爽口零负担（耗时 15 分钟，4 步，约 240 kcal）
+- [清炖玉米排骨汤](https://haochi.eu.cc/recipes/corn-pork-rib-soup): 汤清味鲜、暖胃滋补的家常好汤（耗时 50 分钟，4 步，约 410 kcal）
+- [宫保鸡丁](https://haochi.eu.cc/recipes/kung-pao-chicken): 糊辣荔枝口，鸡肉滑嫩花生酥脆（耗时 18 分钟，4 步，约 490 kcal）
+- [葱油拌面](https://haochi.eu.cc/recipes/scallion-oil-noodles): 焦香葱油裹满筋道面条，简单却满足（耗时 12 分钟，3 步，约 440 kcal）
+- [青椒土豆丝](https://haochi.eu.cc/recipes/stir-fried-potato-shreds): 酸辣爽脆、国民级快手下饭菜（耗时 10 分钟，3 步，约 210 kcal）
+- [蒜蓉西兰花炒虾仁](https://haochi.eu.cc/recipes/garlic-broccoli-shrimp): 低卡高纤爽口开胃，虾仁 Q 弹鲜嫩（耗时 12 分钟，3 步，约 285 kcal）
+- [冬瓜丸子鲜汤](https://haochi.eu.cc/recipes/winter-melon-meatball-soup): 汤清味鲜，冬瓜软烂入味，暖身无负担（耗时 20 分钟，4 步，约 260 kcal）
+- [日式照烧鸡腿饭](https://haochi.eu.cc/recipes/teriyaki-chicken-rice): 酱汁浓郁裹满米饭，外焦里嫩超满足（耗时 18 分钟，4 步，约 590 kcal）
+- [家常番茄炒蛋](https://haochi.eu.cc/recipes/tomato-scrambled-eggs): 国民第一下饭快手菜，酸甜嫩滑 8 分钟出锅（耗时 8 分钟，3 步，约 310 kcal）
+- [鲜嫩豆腐煲青菜](https://haochi.eu.cc/recipes/tofu-greens-pot): 温润清甜低脂高蛋白，十分钟暖胃快手（耗时 12 分钟，3 步，约 220 kcal）
+- [蒜香嫩煎鸡胸肉](https://haochi.eu.cc/recipes/garlic-chicken-breast): 低脂不柴、外焦里嫩的减脂增肌主力菜（耗时 14 分钟，3 步，约 320 kcal）
+- [川味麻婆豆腐](https://haochi.eu.cc/recipes/mapo-tofu): 麻辣鲜香嫩烫，连吃两碗米饭的下饭神菜（耗时 14 分钟，4 步，约 390 kcal）
+- [葱油清蒸鲈鱼](https://haochi.eu.cc/recipes/steamed-sea-bass): 鱼肉蒜瓣雪白鲜嫩，低脂高蛋白零失败（耗时 15 分钟，3 步，约 290 kcal）
+- [黄金什锦蛋炒饭](https://haochi.eu.cc/recipes/egg-fried-rice): 粒粒金黄分明、10 分钟清光冰箱余粮（耗时 10 分钟，3 步，约 480 kcal）
+- [番茄土豆炖牛腩](https://haochi.eu.cc/recipes/braised-beef-potatoes): 牛腩软烂入味、土豆沙糯融汤的硬核暖锅（耗时 55 分钟，4 步，约 640 kcal）
+- [少油鱼香茄子煲](https://haochi.eu.cc/recipes/fish-flavored-eggplant): 酸甜微辣蒜香浓郁，不用油炸也软糯入味（耗时 18 分钟，4 步，约 360 kcal）
+- [番茄紫菜蛋花汤](https://haochi.eu.cc/recipes/seaweed-egg-drop-soup): 6 分钟搞定的零难度鲜汤，搭啥主食都清爽（耗时 6 分钟，3 步，约 135 kcal）
+- [蚝油蒜蓉生菜](https://haochi.eu.cc/recipes/oyster-sauce-greens): 清脆爽口解腻百搭，7 分钟补足今日青菜量（耗时 7 分钟，3 步，约 120 kcal）
+- [经典糖醋排骨](https://haochi.eu.cc/recipes/sweet-sour-ribs): 酸甜适口色泽红亮，咬一口外酥里嫩（耗时 35 分钟，4 步，约 610 kcal）

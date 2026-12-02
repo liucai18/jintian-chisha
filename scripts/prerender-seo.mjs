@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://jintian-chisha.pages.dev').replace(/\/+$/, '');
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://haochi.eu.cc').replace(/\/+$/, '');
 const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
 async function loadProjectData() {

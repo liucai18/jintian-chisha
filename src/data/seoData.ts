@@ -1,6 +1,6 @@
 import type { FilterTag, Recipe } from '../types/kitchen';
 
-export const DEFAULT_SITE_URL = 'https://jintian-chisha.pages.dev';
+export const DEFAULT_SITE_URL = 'https://haochi.eu.cc';
 
 export interface CollectionMeta {
   readonly slug: string;

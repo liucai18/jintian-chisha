@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jintian-chisha.pages.dev/sitemap.xml
+Sitemap: https://haochi.eu.cc/sitemap.xml
