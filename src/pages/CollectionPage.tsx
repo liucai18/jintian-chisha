@@ -2,7 +2,11 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import RecipeCard from '../components/RecipeCard';
 import { RECIPES } from '../data/mockData';
-import { COLLECTION_PAGES, type CollectionMeta } from '../data/seoData';
+import {
+  COLLECTION_PAGES,
+  getRecipesForCollection,
+  type CollectionMeta,
+} from '../data/seoData';
 import type { Recipe } from '../types/kitchen';
 
 export interface CollectionPageProps {
@@ -24,7 +28,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
   onToggleFavorite,
   onAddToShopping,
 }) => {
-  const recipes = RECIPES.filter((r) => r.categories.includes(collection.tag));
+  const recipes = getRecipesForCollection(RECIPES, collection);
 
   return (
     <div className="flex flex-col gap-6 md:gap-8 animate-fade-up">
@@ -41,7 +45,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
             今天吃啥
           </a>
           <span>/</span>
-          <span className="text-ink dark:text-ink-dark font-bold">{collection.tag}</span>
+          <span className="text-ink dark:text-ink-dark font-bold">{collection.label}</span>
         </div>
 
         <a
@@ -63,7 +67,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
         </span>
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink dark:text-ink-dark">
-            {collection.tag}菜谱推荐
+            {collection.label}菜谱推荐
           </h1>
           <span className="px-3 py-1 rounded-full bg-primary-container dark:bg-primary-container-dark text-primary-on-container dark:text-primary-on-container-dark text-xs font-bold tabular-nums">
             共 {recipes.length} 道
@@ -90,7 +94,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                   onNavigate(`/collections/${other.slug}`);
                 }}
               >
-                {other.tag}
+                {other.label}
               </a>
             );
           })}

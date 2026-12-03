@@ -7,7 +7,15 @@ export type FilterTag =
   | '清淡减脂'
   | '汤羹'
   | '一人食'
-  | '两菜一汤';
+  | '两菜一汤'
+  | '空气炸锅'
+  | '电饭煲焖饭'
+  | '微波炉快手';
+
+export interface RecipeFaq {
+  readonly question: string;
+  readonly answer: string;
+}
 
 export type IngredientCategory = '蔬菜' | '肉蛋' | '调料';
 
@@ -39,6 +47,7 @@ export interface Recipe {
   readonly ingredients: readonly RecipeIngredient[];
   readonly steps: readonly RecipeStep[];
   readonly chefTip: string;
+  readonly customFaqs?: readonly RecipeFaq[];
 }
 
 export interface ShoppingItem {

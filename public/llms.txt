@@ -15,11 +15,17 @@
 - [15 分钟快手](https://haochi.eu.cc/collections/15-minutes): 精选 15 分钟内即可出锅的中式快手家常菜，包含青椒土豆丝、番茄炒蛋、葱油拌面、麻婆豆腐等，附详细食材与烹饪倒计时。
 - [下饭硬菜](https://haochi.eu.cc/collections/hard-dishes): 汇集外婆红烧肉、宫保鸡丁、川味麻婆豆腐、经典糖醋排骨、番茄土豆炖牛腩等经典下饭硬菜，含秘制调味比例与做法步骤。
 - [清淡减脂](https://haochi.eu.cc/collections/light-fit): 低脂高蛋白中式减脂餐菜谱合集，涵盖蒜蓉西兰花炒虾仁、葱油清蒸鲈鱼、蒜香嫩煎鸡胸肉、鲜嫩豆腐煲青菜等健康菜品。
-- [汤羹](https://haochi.eu.cc/collections/soups): 精选清炖玉米排骨汤、冬瓜丸子鲜汤、番茄紫菜蛋花汤、鲜嫩豆腐煲青菜等家常滋补暖胃汤羹，步骤清晰零失败。
+- [暖胃汤羹](https://haochi.eu.cc/collections/soups): 精选清炖玉米排骨汤、冬瓜丸子鲜汤、番茄紫菜蛋花汤、鲜嫩豆腐煲青菜等家常滋补暖胃汤羹，步骤清晰零失败。
 - [一人食](https://haochi.eu.cc/collections/solo): 专为独居上班族打造的一人食菜谱合集，包含番茄滑蛋牛肉饭、日式照烧鸡腿饭、黄金什锦蛋炒饭、葱油拌面等一锅端美味。
 - [两菜一汤](https://haochi.eu.cc/collections/combo): 适合 2–3 人家庭晚餐的两菜一汤经典搭配菜谱，荤素均衡、汤菜相宜，支持一键生成分类买菜清单。
+- [空气炸锅](https://haochi.eu.cc/collections/air-fryer): 高搜索量空气炸锅家常食谱合集，包含空气炸锅蒜香鸡翅、脆烤薯角、蒜蓉烤茄子，明确标注烘烤温度与翻面时间。
+- [电饭煲焖饭](https://haochi.eu.cc/collections/rice-cooker): 专为租房党和上班族准备的电饭煲一锅焖饭大全，包含香菇滑鸡焖饭、整个番茄腊肠焖饭、排骨土豆焖饭，一键煮好饭菜全齐。
+- [微波炉快手](https://haochi.eu.cc/collections/microwave): 无明火微波炉懒人快手食谱，包含零蜂窝水蒸蛋、蒜蓉金针菇粉丝等，附火候分段加热技巧，不炸锅不干柴。
+- [鸡蛋神仙吃法](https://haochi.eu.cc/collections/eggs): 汇总冰箱里最常备食材“鸡蛋”的多种做法：番茄滑蛋牛肉饭、家常番茄炒蛋、黄金什锦蛋炒饭、番茄紫菜蛋花汤、微波炉水蒸蛋。
+- [豆腐家常做法](https://haochi.eu.cc/collections/tofu): 汇聚高蛋白平价食材“豆腐”的经典家常菜：川味麻婆豆腐、鲜嫩豆腐煲青菜、香煎葱烧豆腐，附豆腐焯水防碎秘诀。
+- [鸡肉高蛋白合集](https://haochi.eu.cc/collections/chicken): 涵盖鸡胸肉、去骨鸡腿与鸡翅的热门家常菜合集：宫保鸡丁、日式照烧鸡腿饭、蒜香嫩煎鸡胸肉、空气炸锅鸡翅、香菇滑鸡焖饭。
 
-## 全部家常菜谱（共 21 道）
+## 全部家常菜谱（共 30 道）
 - [番茄滑蛋牛肉饭](https://haochi.eu.cc/recipes/tomato-egg-beef-rice): 高蛋白 · 极其下饭 · 汤汁浓郁（耗时 15 分钟，4 步，约 560 kcal）
 - [外婆红烧肉](https://haochi.eu.cc/recipes/grandma-braised-pork): 肥而不腻、酱香浓郁的经典家常味（耗时 45 分钟，4 步，约 720 kcal）
 - [蒜蓉粉丝蒸娃娃菜](https://haochi.eu.cc/recipes/garlic-vermicelli-baby-cabbage): 蒜香扑鼻、清甜爽口零负担（耗时 15 分钟，4 步，约 240 kcal）
@@ -41,3 +47,12 @@
 - [番茄紫菜蛋花汤](https://haochi.eu.cc/recipes/seaweed-egg-drop-soup): 6 分钟搞定的零难度鲜汤，搭啥主食都清爽（耗时 6 分钟，3 步，约 135 kcal）
 - [蚝油蒜蓉生菜](https://haochi.eu.cc/recipes/oyster-sauce-greens): 清脆爽口解腻百搭，7 分钟补足今日青菜量（耗时 7 分钟，3 步，约 120 kcal）
 - [经典糖醋排骨](https://haochi.eu.cc/recipes/sweet-sour-ribs): 酸甜适口色泽红亮，咬一口外酥里嫩（耗时 35 分钟，4 步，约 610 kcal）
+- [空气炸锅蒜香鸡翅](https://haochi.eu.cc/recipes/air-fryer-chicken-wings): 免油炸外皮酥脆爆汁，180°C 15 分钟零油烟硬菜（耗时 18 分钟，3 步，约 460 kcal）
+- [空气炸锅脆烤薯角](https://haochi.eu.cc/recipes/air-fryer-roasted-potatoes): 外焦里糯的孜然蒜香薯角，解馋追剧低油零负担（耗时 16 分钟，3 步，约 270 kcal）
+- [空气炸锅蒜蓉烤茄子](https://haochi.eu.cc/recipes/air-fryer-eggplant): 比烧烤摊还香的流油烤茄子，15 分钟轻松搞定（耗时 15 分钟，3 步，约 230 kcal）
+- [电饭煲香菇滑鸡焖饭](https://haochi.eu.cc/recipes/rice-cooker-mushroom-chicken-rice): 一锅出有肉有菜有主食，揭盖米饭吸满鸡汁鲜香（耗时 30 分钟，3 步，约 540 kcal）
+- [电饭煲整个番茄腊肠焖饭](https://haochi.eu.cc/recipes/rice-cooker-tomato-sausage-rice): 全网封神的懒人一锅饭，酸甜咸鲜捣碎拌匀超香（耗时 25 分钟，3 步，约 560 kcal）
+- [电饭煲排骨土豆焖饭](https://haochi.eu.cc/recipes/rice-cooker-braised-ribs-rice): 排骨软脱骨、土豆绵密化沙，酱香渗透每一粒米（耗时 38 分钟，3 步，约 620 kcal）
+- [微波炉零蜂窝水蒸蛋](https://haochi.eu.cc/recipes/microwave-steamed-egg): 6 分钟做出像布丁一样滑嫩的鸡蛋羹，宿舍也能做（耗时 6 分钟，3 步，约 165 kcal）
+- [微波炉蒜蓉金针菇粉丝](https://haochi.eu.cc/recipes/microwave-garlic-enoki): 无明火 8 分钟复刻夜宵摊经典，蒜香鲜辣超入味（耗时 8 分钟，3 步，约 250 kcal）
+- [香煎葱烧豆腐](https://haochi.eu.cc/recipes/scallion-tofu-pan): 外皮焦香内里爆汁，几块钱豆腐烧出大菜味（耗时 12 分钟，3 步，约 270 kcal）

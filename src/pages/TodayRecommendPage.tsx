@@ -166,7 +166,7 @@ export const TodayRecommendPage: React.FC<TodayRecommendPageProps> = ({
                 onNavigate(`/collections/${col.slug}`);
               }}
             >
-              {col.tag}
+              {col.label}
             </a>
           ))}
         </div>

@@ -17,7 +17,7 @@ async function loadProjectData() {
     stdin: {
       contents: `
         export { RECIPES, PANTRY_CATALOG, APP_META } from './src/data/mockData.ts';
-        export { COLLECTION_PAGES, TAG_TO_SLUG_MAP, getRecipeFaqs } from './src/data/seoData.ts';
+        export { COLLECTION_PAGES, TAG_TO_SLUG_MAP, getRecipeFaqs, getRecipesForCollection } from './src/data/seoData.ts';
       `,
       resolveDir: ROOT_DIR,
       loader: 'ts',
@@ -167,7 +167,7 @@ ${items}
 
 function buildLlmsTxt(recipes, collections) {
   const collectionLines = collections
-    .map((c) => `- [${c.tag}](${SITE_URL}/collections/${c.slug}): ${c.description}`)
+    .map((c) => `- [${c.label}](${SITE_URL}/collections/${c.slug}): ${c.description}`)
     .join('\n');
 
   const recipeLines = recipes
@@ -246,7 +246,7 @@ async function main() {
     throw new Error('dist/index.html not found. Run vite build first.');
   }
 
-  const { RECIPES, COLLECTION_PAGES, TAG_TO_SLUG_MAP, getRecipeFaqs } = await loadProjectData();
+  const { RECIPES, COLLECTION_PAGES, TAG_TO_SLUG_MAP, getRecipeFaqs, getRecipesForCollection } = await loadProjectData();
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf-8');
 
   // 1. Write robots.txt, sitemap.xml, llms.txt, llms-full.txt to both public/ and dist/
@@ -296,7 +296,7 @@ async function main() {
       <section>
         <h2>专题菜谱合集</h2>
         <ul>
-          ${COLLECTION_PAGES.map((c) => `<li><a href="/collections/${c.slug}">${escapeHtml(c.tag)}</a>：${escapeHtml(c.description)}</li>`).join('')}
+          ${COLLECTION_PAGES.map((c) => `<li><a href="/collections/${c.slug}">${escapeHtml(c.label)}</a>：${escapeHtml(c.description)}</li>`).join('')}
         </ul>
       </section>
       <section>
@@ -415,9 +415,9 @@ async function main() {
     );
   }
 
-  // 4. Pre-render all 6 collection pages: dist/collections/<slug>/index.html
+  // 4. Pre-render all collection pages: dist/collections/<slug>/index.html
   for (const col of COLLECTION_PAGES) {
-    const colRecipes = RECIPES.filter((r) => r.categories.includes(col.tag));
+    const colRecipes = getRecipesForCollection(RECIPES, col);
     const canonicalUrl = `${SITE_URL}/collections/${col.slug}`;
     const ogImage = colRecipes[0] ? `${SITE_URL}${colRecipes[0].imageUrl}` : `${SITE_URL}/images/dishes/tomato-egg-beef-rice.jpg`;
 
@@ -425,7 +425,7 @@ async function main() {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: `${col.tag}菜谱推荐`,
+        name: `${col.label}菜谱推荐`,
         description: col.description,
         url: canonicalUrl,
         inLanguage: 'zh-CN',
@@ -433,7 +433,7 @@ async function main() {
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: `${col.tag}菜谱列表`,
+        name: `${col.label}菜谱列表`,
         numberOfItems: colRecipes.length,
         itemListElement: colRecipes.map((r, idx) => ({
           '@type': 'ListItem',
@@ -446,8 +446,8 @@ async function main() {
 
     const colRootHtml = `
       <main style="max-width:960px;margin:0 auto;padding:24px;font-family:sans-serif">
-        <nav><a href="/">今天吃啥首页</a> / <span>${escapeHtml(col.tag)}</span></nav>
-        <h1>${escapeHtml(col.tag)}菜谱推荐（共 ${colRecipes.length} 道）</h1>
+        <nav><a href="/">今天吃啥首页</a> / <span>${escapeHtml(col.label)}</span></nav>
+        <h1>${escapeHtml(col.label)}菜谱推荐（共 ${colRecipes.length} 道）</h1>
         <p>${escapeHtml(col.intro)}</p>
         <ul>
           ${colRecipes.map((r) => `<li><a href="/recipes/${r.id}">${escapeHtml(r.title)}</a> — ${escapeHtml(r.tagline)}（${r.prepMinutes} 分钟）</li>`).join('')}
